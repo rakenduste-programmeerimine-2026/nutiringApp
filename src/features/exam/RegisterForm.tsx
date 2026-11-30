@@ -87,7 +87,11 @@ export function RegisterForm() {
             maxLength={20}
             value={pin}
             onChange={(e) => setPin(e.target.value)}
+            aria-describedby="pin-hint"
           />
+          <span id="pin-hint" className={styles.hint}>
+            Ära kasuta lihtsaid PIN-e nagu 123456 või 111111.
+          </span>
         </div>
         <div className={styles.field}>
           <label htmlFor="pin-repeat">Korda PIN-i</label>

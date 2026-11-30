@@ -87,6 +87,26 @@ it("register inputs have connected labels", async () => {
   );
 });
 
+it("register explains under the PIN field that simple PINs are not allowed", async () => {
+  renderPage(<RegisterForm />);
+  expect(await screen.findByLabelText(/^PIN/)).toHaveAccessibleDescription(
+    "Ära kasuta lihtsaid PIN-e nagu 123456 või 111111.",
+  );
+});
+
+it("register refuses a simple PIN before sending anything", async () => {
+  renderPage(<RegisterForm />);
+  await screen.findByLabelText("Kasutajanimi");
+  type("Kasutajanimi", "kass");
+  type(/^PIN/, "123456");
+  type("Korda PIN-i", "123456");
+  fireEvent.click(screen.getByRole("button", { name: "Loo konto" }));
+  expect(await screen.findByRole("alert")).toHaveTextContent(
+    "See PIN on liiga lihtne. Vali PIN, mida on raske ära arvata.",
+  );
+  expect(register).not.toHaveBeenCalled();
+});
+
 it("register shows an Estonian message when the PINs do not match", async () => {
   renderPage(<RegisterForm />);
   await screen.findByLabelText("Kasutajanimi");
