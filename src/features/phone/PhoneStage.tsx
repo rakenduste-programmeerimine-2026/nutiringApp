@@ -30,7 +30,8 @@ export function PhoneStage({ os, top, screen, layer, guide, phoneRef, screenRef,
       <div className="stage">
         <div className="phonewrap">
           <div className={`phone ${os}`} ref={phoneRef} data-testid="phone">
-            <div className="phscreen" ref={screenRef}>
+            {/* the iPhone replica is in English → screen readers pronounce it in English (WCAG 3.1.2) */}
+            <div className="phscreen" ref={screenRef} lang={os === "ios" ? "en" : undefined}>
               {screen}
             </div>
             <div className="phlayer" ref={layerRef}>

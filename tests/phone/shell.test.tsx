@@ -71,4 +71,12 @@ describe("PhoneStage", () => {
     expect(screen.getByText("ekraan")).toBeInTheDocument();
     expect(screen.getByText("juhend")).toBeInTheDocument();
   });
+
+  it("marks the iPhone replica as English for screen readers (WCAG 3.1.2), not the Android one", () => {
+    const { container, unmount } = render(<PhoneStage os="ios" screen={<p>x</p>} />);
+    expect(container.querySelector(".phscreen")).toHaveAttribute("lang", "en");
+    unmount();
+    const android = render(<PhoneStage os="android" screen={<p>x</p>} />);
+    expect(android.container.querySelector(".phscreen")).not.toHaveAttribute("lang");
+  });
 });

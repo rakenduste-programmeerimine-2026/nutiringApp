@@ -220,6 +220,8 @@ export function LessonHouse<S>({ house, module, os }: LessonHouseProps<S>) {
 
   const top = (
     <TopBar title={house.title}>
+      {/* page heading for screen readers (the title is already visible in the top bar) */}
+      <h1 className="sr-only">{house.title}</h1>
       {run.mode === "run" && (
         <Button variant="ghost" small onClick={runner.showList} aria-label="Õppetunnid">
           <ListIcon />

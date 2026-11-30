@@ -64,6 +64,11 @@ beforeEach(() => vi.useFakeTimers());
 afterEach(() => vi.useRealTimers());
 
 describe("lesson engine", () => {
+  it("has a page heading for screen readers", () => {
+    render(<LessonHouse house={house} module={fakeModule} os="ios" />);
+    expect(screen.getByRole("heading", { level: 1, name: "Proovimaja" })).toBeInTheDocument();
+  });
+
   it("starts from the lesson list; the „Tulekul” lesson is disabled", () => {
     render(<LessonHouse house={house} module={fakeModule} os="ios" />);
     expect(screen.getByRole("button", { name: "3. Tulekul tund (tulekul)" })).toBeDisabled();
