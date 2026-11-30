@@ -35,11 +35,14 @@
   --pale: #eaf0fd; /* light backgrounds, hover */
   --ink: #03236a;
   --ink2: #46557a; /* secondary text */
-  --line: #c9d5f2; /* light borders */
+  --line: #c9d5f2; /* light borders (decoration only) */
+  /* borders that show where a form field is: needs 3:1 against white (WCAG 1.4.11) */
+  --line-strong: #7a89b3;
   --bg: #ffffff;
 
   /* Red is used ONLY for warnings (OHUMÄRK, scam answers). */
-  --good: #1e8e4e;
+  /* darker than the prototype's #1e8e4e so white text on it passes WCAG AA (5.4:1) */
+  --good: #187a43;
   --goodbg: #e5f6ec;
   --bad: #c62828;
   --badbg: #fdecec;
@@ -91,4 +94,17 @@ a:focus-visible,
 input:focus-visible {
   outline: 4px solid var(--sky);
   outline-offset: 3px;
+}
+
+/* Text only for screen readers (e.g. a page heading that is not shown) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
