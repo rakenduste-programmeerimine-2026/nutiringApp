@@ -16,11 +16,27 @@ function Overlay({ children, className = "" }: { children: ReactNode; className?
   );
 }
 
+type LessonListProps = {
+  house: House;
+  onStart: (index: number) => void;
+  /** Legend for phones (on computers it is in the side panel and this box is hidden). */
+  legend?: ReactNode;
+  /** Legend box open: yes when entering the house, folded after the first lesson. */
+  legendOpen?: boolean;
+};
+
 /** „Vali õppetund” – „Tulekul” lessons are shown but cannot be opened. */
-export function LessonList({ house, onStart }: { house: House; onStart: (index: number) => void }) {
+export function LessonList({ house, onStart, legend, legendOpen = true }: LessonListProps) {
   return (
     <Overlay>
       <h3>Vali õppetund</h3>
+      {legend && (
+        // <details> is the browser's own open/close box: works with keyboard and screen readers
+        <details className={styles.legendBox} open={legendOpen}>
+          <summary>Kuidas õpetus töötab?</summary>
+          {legend}
+        </details>
+      )}
       {house.lessons.map((l, i) => (
         <button
           type="button"
@@ -108,10 +124,10 @@ export function DoneScreen({ lesson, hasNext, onNext, onList }: DoneProps) {
   );
 }
 
-/** Legend under the guide card on computers. */
-export function Legend({ withWarn }: { withWarn: boolean }) {
+/** Legend under the guide card on computers, and in the lesson list on phones. */
+export function Legend({ withWarn, className = "" }: { withWarn: boolean; className?: string }) {
   return (
-    <div className={styles.legend}>
+    <div className={`${styles.legend} ${className}`}>
       <b>Kuidas õpetus töötab</b>
       <span>
         <i style={{ background: "var(--navy)" }} />

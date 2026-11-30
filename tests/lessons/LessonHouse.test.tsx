@@ -224,6 +224,24 @@ describe("screens around the lessons", () => {
     const noWarn: House = { title: "Ilma", lessons: [house.lessons[1]] };
     render(<LessonHouse house={noWarn} module={fakeModule} os="ios" />);
     expect(screen.queryByText(/Punane kaart „OHUMÄRK”/)).toBeNull();
-    expect(screen.getByText(/„Tagasi” viib ühe sammu tagasi/)).toBeInTheDocument();
+    // the lesson list has its own legend for phones, so the text is there twice
+    expect(screen.getAllByText(/„Tagasi” viib ühe sammu tagasi/)).toHaveLength(2);
+  });
+
+  it("phones: the lesson list has the legend, open when entering the house", () => {
+    render(<LessonHouse house={house} module={fakeModule} os="ios" />);
+    const box = screen.getByText("Kuidas õpetus töötab?").closest("details")!;
+    expect(box).toHaveAttribute("open");
+    expect(box).toHaveTextContent(/Tumesinine kaart „SINU KORD”/);
+    expect(box).toHaveTextContent(/Punane kaart „OHUMÄRK”/);
+  });
+
+  it("phones: after a lesson the legend in the list is folded, one tap opens it", () => {
+    start("ios");
+    fireEvent.click(screen.getByRole("button", { name: "Õppetunnid" }));
+    const box = screen.getByText("Kuidas õpetus töötab?").closest("details")!;
+    expect(box).not.toHaveAttribute("open");
+    fireEvent.click(screen.getByText("Kuidas õpetus töötab?"));
+    expect(box).toHaveAttribute("open");
   });
 });

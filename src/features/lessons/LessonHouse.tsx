@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { House, OS } from "@/content/types";
 import { Button, ListIcon, TopBar } from "@/components/ui";
 import { PhoneStage } from "@/features/phone";
@@ -48,6 +48,8 @@ export function LessonHouse<S>({ house, module, os }: LessonHouseProps<S>) {
   const runner = useLessonRunner(house, module, os);
   const { run, lesson, step } = runner;
   const wide = useWide();
+  // phones: the legend in the lesson list is open when entering the house
+  const [legendOpen, setLegendOpen] = useState(true);
 
   const phoneRef = useRef<HTMLDivElement>(null);
   const screenRef = useRef<HTMLDivElement>(null);
@@ -165,12 +167,24 @@ export function LessonHouse<S>({ house, module, os }: LessonHouseProps<S>) {
       />
     );
 
+  // red OHUMÄRK cards are only explained in houses that use them
+  const usesWarn = house.lessons.some((l) => l.steps.some((s) => s.warn));
+  const startFromList = (index: number) => {
+    setLegendOpen(false); // after the first lesson the list keeps the legend folded
+    runner.startLesson(index);
+  };
+
   const nextLesson = house.lessons[run.lesson + 1];
   const overlay =
     run.mode === "intro" && house.intro ? (
       <IntroScreen text={house.intro} onContinue={runner.showList} />
     ) : run.mode === "list" || run.mode === "intro" ? (
-      <LessonList house={house} onStart={runner.startLesson} />
+      <LessonList
+        house={house}
+        onStart={startFromList}
+        legend={<Legend withWarn={usesWarn} className={styles.legendInList} />}
+        legendOpen={legendOpen}
+      />
     ) : run.mode === "done" && lesson ? (
       <DoneScreen
         lesson={lesson}
@@ -180,8 +194,6 @@ export function LessonHouse<S>({ house, module, os }: LessonHouseProps<S>) {
       />
     ) : null;
 
-  // red OHUMÄRK cards are only explained in houses that use them
-  const usesWarn = house.lessons.some((l) => l.steps.some((s) => s.warn));
   const guideMessage =
     run.mode === "intro"
       ? "Loe telefoni ekraanilt, mis see koht on."

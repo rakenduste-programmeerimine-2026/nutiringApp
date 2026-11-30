@@ -377,6 +377,52 @@
   border-radius: 7px;
 }
 
+/* ---------- legend in the lesson list (phones) ----------
+   A <details> box: open when entering the house, folded after the first lesson.
+   Computers have the legend in the side panel, so the box is hidden there. */
+.legendBox {
+  flex: none; /* the panel is a scrolling flex column: don't squeeze the box */
+  background: var(--pale);
+  border-radius: 14px;
+  padding: 0 12px;
+}
+.legendBox summary {
+  min-height: 44px; /* big enough to tap */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 17px;
+  color: var(--navy);
+  cursor: pointer;
+  list-style: none; /* our own arrow instead of the browser's triangle */
+}
+.legendBox summary::-webkit-details-marker {
+  display: none;
+}
+.legendBox summary::before {
+  content: "▸";
+  font-size: 20px;
+  transition: transform 0.15s;
+}
+.legendBox[open] summary::before {
+  transform: rotate(90deg);
+}
+.legendInList {
+  margin-top: 0;
+  border-top: none;
+  padding: 0 0 12px;
+  font-size: 15px;
+}
+.legendInList > b {
+  display: none; /* the summary line is already the title */
+}
+@media (min-width: 900px) {
+  .legendBox {
+    display: none;
+  }
+}
+
 /* „Õppetunnid” in the top bar, „Tunnid” on phones */
 .short {
   display: none;
