@@ -10,6 +10,7 @@ import {
 } from "@/lib/auth/flows";
 import { requiresSession } from "@/lib/auth/routes";
 import {
+  isSimplePin,
   MESSAGES,
   usernameToEmail,
   validatePin,
@@ -35,10 +36,32 @@ describe("validation", () => {
   });
 
   it("requires matching PINs", () => {
-    expect(validateRegistration("mari", "123456", "123456")).toBeNull();
-    expect(validateRegistration("mari", "123456", "654321")).toBe(
+    expect(validateRegistration("mari", "583920", "583920")).toBeNull();
+    expect(validateRegistration("mari", "583920", "583921")).toBe(
       MESSAGES.pinMismatch,
     );
+  });
+
+  it.each([
+    ["one digit repeated", ["000000", "111111", "9999999", "1".repeat(20)]],
+    ["straight runs up or down", ["123456", "1234567", "654321", "0123456789", "9876543210"]],
+    ["a short block repeated", ["123123", "121212", "696969", "12341234"]],
+    ["well-known PINs", ["112233", "159753", "147258"]],
+  ])("rejects simple PINs for new accounts: %s", (_, pins) => {
+    for (const pin of pins) {
+      expect(isSimplePin(pin), pin).toBe(true);
+      expect(validateRegistration("mari", pin, pin), pin).toBe(MESSAGES.pinTooSimple);
+    }
+  });
+
+  it("accepts normal PINs", () => {
+    for (const pin of ["583920", "27091955", "557799", "123457", "1231234"]) {
+      expect(isSimplePin(pin), pin).toBe(false);
+    }
+  });
+
+  it("login still accepts a simple PIN, so old accounts keep working", () => {
+    expect(validatePin("123456")).toBeNull();
   });
 
   it("builds a case-insensitive hidden e-mail", () => {
@@ -149,16 +172,25 @@ describe("registerFlow", () => {
   it("registers and logs the IP", async () => {
     const deps = registerDeps();
     expect(
-      await registerFlow(deps, "203.0.113.5", "Mari", "123456", "123456"),
+      await registerFlow(deps, "203.0.113.5", "Mari", "583920", "583920"),
     ).toEqual({ ok: true });
-    expect(deps.signUp).toHaveBeenCalledWith("mari@nutiring.local", "123456");
+    expect(deps.signUp).toHaveBeenCalledWith("mari@nutiring.local", "583920");
     expect(deps.createProfile).toHaveBeenCalledWith("Mari");
     expect(deps.logSignupIp).toHaveBeenCalledWith("203.0.113.5");
   });
 
+  it("refuses a simple PIN with a friendly message, before creating anything", async () => {
+    const deps = registerDeps();
+    expect(await registerFlow(deps, null, "mari", "123456", "123456")).toEqual({
+      ok: false,
+      error: MESSAGES.pinTooSimple,
+    });
+    expect(deps.signUp).not.toHaveBeenCalled();
+  });
+
   it("validates before doing anything", async () => {
     const deps = registerDeps();
-    expect(await registerFlow(deps, null, "mari", "123456", "000000")).toEqual({
+    expect(await registerFlow(deps, null, "mari", "583920", "583921")).toEqual({
       ok: false,
       error: MESSAGES.pinMismatch,
     });
@@ -170,7 +202,7 @@ describe("registerFlow", () => {
       signupsFromIp: vi.fn(async () => SIGNUP_LIMIT_PER_HOUR),
     });
     expect(
-      await registerFlow(deps, "203.0.113.5", "mari", "123456", "123456"),
+      await registerFlow(deps, "203.0.113.5", "mari", "583920", "583920"),
     ).toEqual({
       ok: false,
       error: MESSAGES.tooManySignups,
@@ -183,13 +215,13 @@ describe("registerFlow", () => {
       signupsFromIp: vi.fn(async () => SIGNUP_LIMIT_PER_HOUR - 1),
     });
     expect(
-      (await registerFlow(deps, "203.0.113.5", "mari", "123456", "123456")).ok,
+      (await registerFlow(deps, "203.0.113.5", "mari", "583920", "583920")).ok,
     ).toBe(true);
   });
 
   it("reports a taken username", async () => {
     const deps = registerDeps({ signUp: vi.fn(async () => "taken" as const) });
-    expect(await registerFlow(deps, null, "mari", "123456", "123456")).toEqual({
+    expect(await registerFlow(deps, null, "mari", "583920", "583920")).toEqual({
       ok: false,
       error: MESSAGES.usernameTaken,
     });
@@ -200,7 +232,7 @@ describe("registerFlow", () => {
       createProfile: vi.fn(async () => "taken" as const),
     });
     expect(
-      await registerFlow(deps, "203.0.113.5", "mari", "123456", "123456"),
+      await registerFlow(deps, "203.0.113.5", "mari", "583920", "583920"),
     ).toEqual({
       ok: false,
       error: MESSAGES.usernameTaken,
