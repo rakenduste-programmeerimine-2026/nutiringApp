@@ -188,7 +188,7 @@ export function LessonHouse<S>({ house, module, os }: LessonHouseProps<S>) {
     ) : run.mode === "done" && lesson ? (
       <DoneScreen
         lesson={lesson}
-        hasNext={!!nextLesson && !nextLesson.soon}
+        next={nextLesson && !nextLesson.soon ? { n: run.lesson + 2, title: nextLesson.title } : undefined}
         onNext={() => runner.startLesson(run.lesson + 1)}
         onList={runner.showList}
       />
@@ -230,8 +230,22 @@ export function LessonHouse<S>({ house, module, os }: LessonHouseProps<S>) {
       </>
     );
 
+  // during a lesson the middle of the top bar names it:
+  // computers „Avaekraan › Õppetund 3 · Teavitused”, phones „3. Teavitused”
+  const current =
+    run.mode === "run" && lesson ? (
+      <span data-testid="current-lesson">
+        <span className={styles.long}>
+          {house.title} › Õppetund {run.lesson + 1} · {lesson.title}
+        </span>
+        <span className={styles.short}>
+          {run.lesson + 1}. {lesson.title}
+        </span>
+      </span>
+    ) : undefined;
+
   const top = (
-    <TopBar title={house.title}>
+    <TopBar title={house.title} center={current}>
       {/* page heading for screen readers (the title is already visible in the top bar) */}
       <h1 className="sr-only">{house.title}</h1>
       {run.mode === "run" && (

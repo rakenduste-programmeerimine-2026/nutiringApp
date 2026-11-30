@@ -22,11 +22,62 @@
   text-overflow: ellipsis;
 }
 
+/* ---------- bar with a text in the exact middle (prop `center`) ----------
+   Grid with three columns: the two outer ones are equally wide (1fr), so the
+   middle is centred even though the back button is wider than the right button.
+   The middle takes the room it needs (max-content) but can shrink to 0 and then
+   ends with „…”. */
+.centered {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, max-content) 1fr;
+}
+.left {
+  justify-self: start;
+}
+.right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.left,
+.right {
+  white-space: nowrap; /* buttons never break into two lines */
+}
+.center {
+  min-width: 0;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--navy);
+}
+
+/* phones: lower bar and smaller buttons, so the middle text has room.
+   44 px stays the smallest comfortable touch size. */
 @media (max-width: 640px) {
   .title {
     display: none;
   }
   .topbar {
     justify-content: space-between;
+    min-height: 60px;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .topbar :is(a, button) {
+    min-height: 44px;
+    font-size: 16px;
+    padding: 4px 14px 4px 10px;
+    gap: 6px;
+  }
+  .topbar :is(a, button) svg {
+    width: 20px;
+    height: 20px;
+  }
+  .center {
+    font-size: 16px;
   }
 }

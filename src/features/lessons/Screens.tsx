@@ -71,14 +71,14 @@ export function IntroScreen({ text, onContinue }: { text: string; onContinue: ()
 
 type DoneProps = {
   lesson: Lesson;
-  /** Next lesson can be started (exists and is not „Tulekul”). */
-  hasNext: boolean;
+  /** The next lesson, when it can be started (exists and is not „Tulekul”). */
+  next?: { n: number; title: string };
   onNext: () => void;
   onList: () => void;
 };
 
 /** End of a lesson: „Tubli!” – or „Peamised punktid” when the lesson has a summary. */
-export function DoneScreen({ lesson, hasNext, onNext, onList }: DoneProps) {
+export function DoneScreen({ lesson, next, onNext, onList }: DoneProps) {
   const summary = lesson.summary && lesson.summary.length > 0 ? lesson.summary : null;
   return (
     <Overlay className={`${styles.done}${summary ? ` ${styles.summary}` : ""}`}>
@@ -107,9 +107,9 @@ export function DoneScreen({ lesson, hasNext, onNext, onList }: DoneProps) {
           <div>Õppetund „{lesson.title}” on läbi.</div>
         </>
       )}
-      {hasNext && (
+      {next && (
         <Button block onClick={onNext}>
-          Järgmine õppetund →
+          Järgmine: {next.n}. {next.title} →
         </Button>
       )}
       <Button variant="ghost" block onClick={onList}>

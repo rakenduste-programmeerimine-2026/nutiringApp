@@ -98,7 +98,7 @@ describe("Küberbrauser room", () => {
     const points = screen.getAllByRole("listitem").map((li) => li.textContent?.replace(/\s+/g, " ").trim());
     for (const point of browser.lessons[0].summary!) expect(points).toContain(plain(point));
     expect(screen.getByText("Lisapunktid")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Järgmine õppetund →" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Järgmine:/ })).toBeInTheDocument();
   });
 
   it("lesson 2 can be played to its summary on iPhone, and has no next lesson", () => {
@@ -111,7 +111,7 @@ describe("Küberbrauser room", () => {
     walk(browser.lessons[1], "ios");
 
     expect(screen.getByText("Peamised punktid")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Järgmine õppetund →" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /^Järgmine:/ })).toBeNull();
 
     // the spam timer (every 3 s) was started during the lesson and stopped with it
     const spamTimers = started.mock.calls

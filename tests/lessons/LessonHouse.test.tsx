@@ -174,8 +174,8 @@ describe("screens around the lessons", () => {
     fireEvent.click(screen.getByRole("button", { name: "2. Teine tund" }));
     fireEvent.click(screen.getByRole("button", { name: "Edasi →" }));
     fireEvent.click(screen.getByRole("button", { name: "Edasi →" }));
-    // next lesson is „Tulekul” → no „Järgmine õppetund”
-    expect(screen.queryByRole("button", { name: "Järgmine õppetund →" })).toBeNull();
+    // next lesson is „Tulekul” → no „Järgmine: …” button
+    expect(screen.queryByRole("button", { name: /^Järgmine:/ })).toBeNull();
     // two links: the top bar and the end screen – both go to the village
     const links = screen.getAllByRole("link", { name: "Tagasi külasse" });
     expect(links).toHaveLength(2);
@@ -184,14 +184,27 @@ describe("screens around the lessons", () => {
     expect(screen.getByText("Vali õppetund")).toBeInTheDocument();
   });
 
-  it("„Järgmine õppetund →” is shown when the next lesson can be started", () => {
+  it("the end screen names the next lesson: „Järgmine: 2. Kolmas →”", () => {
     const twoLessons: House = { title: "Kaks", lessons: [house.lessons[1], { title: "Kolmas", steps: [{ type: "info", text: "Kolm" }] }] };
     render(<LessonHouse house={twoLessons} module={fakeModule} os="ios" />);
     fireEvent.click(screen.getByRole("button", { name: "1. Teine tund" }));
     fireEvent.click(screen.getByRole("button", { name: "Edasi →" }));
     fireEvent.click(screen.getByRole("button", { name: "Edasi →" }));
-    fireEvent.click(screen.getByRole("button", { name: "Järgmine õppetund →" }));
+    fireEvent.click(screen.getByRole("button", { name: "Järgmine: 2. Kolmas →" }));
     expect(card()).toHaveTextContent("Kolm");
+    // the top bar follows to the new lesson
+    expect(screen.getByTestId("current-lesson")).toHaveTextContent("Kaks › Õppetund 2 · Kolmas");
+  });
+
+  it("the top bar names the current lesson in the middle, only while a lesson runs", () => {
+    render(<LessonHouse house={house} module={fakeModule} os="ios" />);
+    expect(screen.queryByTestId("current-lesson")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "2. Teine tund" }));
+    const current = screen.getByTestId("current-lesson");
+    expect(current).toHaveTextContent("Proovimaja › Õppetund 2 · Teine tund"); // computers
+    expect(current).toHaveTextContent("2. Teine tund"); // phones
+    fireEvent.click(screen.getByRole("button", { name: "Õppetunnid" }));
+    expect(screen.queryByTestId("current-lesson")).toBeNull();
   });
 
   it("a lesson with a summary ends with „Peamised punktid”", () => {
