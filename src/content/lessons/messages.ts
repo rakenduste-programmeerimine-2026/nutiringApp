@@ -303,14 +303,9 @@ export const messages: House = {
         info("Plussi vajutamisel avaneb selline <b>menüü</b>.", ".plus", {
           enter: "attachOpen",
         }),
-        info(
-          {
-            android:
-              "<b>Galerii:</b> saada telefonis olevaid <b>pilte ja videoid</b>.",
-            ios: "<b>Photos (fotod):</b> saada telefonis olevaid <b>pilte ja videoid</b>.",
-          },
-          "[data-att=gallery]",
-        ),
+        // The menu items are introduced in screen order: Android left → right
+        // (Galerii, Kontakt, Asukoht), iPhone top → bottom (Camera, Photos,
+        // Location, Contact; Audio is taught in the voice message lesson).
         info(
           "<b>Camera</b> (kaamera): tee uus pilt ja saada see kohe.",
           "[data-att=camera]",
@@ -320,18 +315,26 @@ export const messages: House = {
         ),
         info(
           {
-            android: "<b>Kontakt:</b> saada kellegi nimi ja telefoninumber.",
-            ios: "<b>Contact (kontakt):</b> saada kellegi nimi ja telefoninumber.",
+            android:
+              "<b>Galerii:</b> saada telefonis olevaid <b>pilte ja videoid</b>.",
+            ios: "<b>Photos (fotod):</b> saada telefonis olevaid <b>pilte ja videoid</b>.",
           },
-          "[data-att=contact]",
+          "[data-att=gallery]",
+        ),
+        info(
+          {
+            android: "<b>Kontakt:</b> saada kellegi nimi ja telefoninumber.",
+            ios: "<b>Location (asukoht):</b> näita kaardil, kus sa praegu oled. Kasulik, kui keegi tuleb sulle järele.",
+          },
+          { android: "[data-att=contact]", ios: "[data-att=location]" },
         ),
         info(
           {
             android:
               "<b>Asukoht:</b> näita kaardil, kus sa praegu oled. Kasulik, kui keegi tuleb sulle järele.",
-            ios: "<b>Location (asukoht):</b> näita kaardil, kus sa praegu oled. Kasulik, kui keegi tuleb sulle järele.",
+            ios: "<b>Contact (kontakt):</b> saada kellegi nimi ja telefoninumber.",
           },
-          "[data-att=location]",
+          { android: "[data-att=location]", ios: "[data-att=contact]" },
         ),
       ],
     },

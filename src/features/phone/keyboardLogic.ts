@@ -42,7 +42,8 @@ export const LETTER_ROWS = [
 export const SYMBOL_ROWS = [
   ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"],
   ["@", "#", "€", "&", "-", "+", "(", ")", "/"],
-  ["*", '"', "'", ":", ";", "!", "?"],
+  // like a real phone: full stop and comma are on the 123 keyboard (iPhone has none on the letters)
+  [".", ",", "?", "!", "'", ":", ";"],
 ];
 
 export const EMOJIS = ["😀", "😂", "😊", "😍", "👍", "🙏", "❤️", "🌷", "🎉", "☀️", "😢", "😮", "👋", "🤗", "🎂", "☕", "🐶", "🌲"];
