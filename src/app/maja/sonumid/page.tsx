@@ -1,14 +1,20 @@
-import { TopBar } from "@/components/ui";
-import { RequireOs } from "@/features/os";
+"use client";
 
-/* Placeholder – the Messages house is built in #14 and #15. */
+import { messages } from "@/content";
+import { LessonHouse } from "@/features/lessons";
+import { messagesModule } from "@/features/messages";
+import { RequireOs, useOs } from "@/features/os";
+
+/** The Messages house: 11 lessons on the Messages replica. */
 export default function MessagesHousePage() {
   return (
     <RequireOs>
-      <TopBar title="Sõnumid" />
-      <main style={{ padding: 24 }}>
-        <h1>Sõnumid</h1>
-      </main>
+      <MessagesHouse />
     </RequireOs>
   );
+}
+
+function MessagesHouse() {
+  const { os } = useOs();
+  return <LessonHouse house={messages} module={messagesModule} os={os!} />;
 }

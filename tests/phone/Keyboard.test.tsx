@@ -72,6 +72,12 @@ it("123 mode shows numbers and the ! key, and an ABC key back", () => {
   expect(kb.querySelector("[data-k=shift]")).toBeNull();
 });
 
+it("123 keyboard has full stop and comma (iPhone has none on the letters)", () => {
+  const kb = draw({ ...initialKeyboard(true), mode: "123" });
+  expect(kb.querySelector('[data-k="ch:,"]')).not.toBeNull();
+  expect(kb.querySelector('[data-k="ch:."]')).not.toBeNull();
+});
+
 it("emoji key only when requested (iPhone Messages), otherwise a comma", () => {
   expect(draw().querySelector("[data-k=emoji]")).toBeNull();
   expect(draw(initialKeyboard(true)).querySelector("[data-k=emoji]")).not.toBeNull();

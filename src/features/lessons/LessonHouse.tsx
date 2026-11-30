@@ -30,6 +30,11 @@ function findAll(root: HTMLElement | null, selector: string): Element[] {
   }
 }
 
+/** Change a style only if it is different (placing runs on every frame). */
+function setStyle(el: HTMLElement, prop: "left" | "top" | "width" | "height" | "bottom", value: string) {
+  if (el.style[prop] !== value) el.style[prop] = value;
+}
+
 const boxOf = (el: Element): Box => {
   const r = el.getBoundingClientRect();
   return { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
@@ -103,7 +108,10 @@ export function LessonHouse<S>({ house, module, os }: LessonHouseProps<S>) {
 
     if (target) {
       const f = highlightFrame(target, inner);
-      Object.assign(hl.style, { left: `${f.left}px`, top: `${f.top}px`, width: `${f.width}px`, height: `${f.height}px` });
+      setStyle(hl, "left", `${f.left}px`);
+      setStyle(hl, "top", `${f.top}px`);
+      setStyle(hl, "width", `${f.width}px`);
+      setStyle(hl, "height", `${f.height}px`);
       hl.hidden = false;
     } else hl.hidden = true;
 
@@ -112,19 +120,28 @@ export function LessonHouse<S>({ house, module, os }: LessonHouseProps<S>) {
       // the lesson decides first; otherwise the house may ask for a place (e.g. "far")
       const cardAt = step?.cardAt ?? (step ? module.cardAt?.(run.phone, step, os) : undefined);
       const pos = cardPosition({ target, phone: inner, cardHeight: card.offsetHeight, cardAt });
-      card.style.top = pos.top !== undefined ? `${pos.top}px` : "";
-      card.style.bottom = pos.bottom !== undefined ? `${pos.bottom}px` : "";
+      setStyle(card, "top", pos.top !== undefined ? `${pos.top}px` : "");
+      setStyle(card, "bottom", pos.bottom !== undefined ? `${pos.bottom}px` : "");
     }
   }, [step, targetSelector, module, run.phone, os]);
 
-  // after every redraw, and when the window size changes
+  // right after every redraw …
   useLayoutEffect(() => {
     place();
   });
+  // … and on every screen frame while a lesson runs, so the frame and the card
+  // follow their target even when it moves without a redraw (a list scrolls,
+  // an emoji grows, an animation runs). Nothing is written if nothing moved.
   useEffect(() => {
-    window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
-  }, [place]);
+    if (run.mode !== "run" || typeof requestAnimationFrame === "undefined") return;
+    let id = 0;
+    const tick = () => {
+      place();
+      id = requestAnimationFrame(tick);
+    };
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
+  }, [place, run.mode]);
 
   /* ---------- pieces ---------- */
   const number = lesson && step ? stepNumber(lesson, run.step, os) : { n: 0, total: 0 };
