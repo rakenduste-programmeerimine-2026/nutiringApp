@@ -91,8 +91,8 @@ it("register shows an Estonian message when the PINs do not match", async () => 
   renderPage(<RegisterForm />);
   await screen.findByLabelText("Kasutajanimi");
   type("Kasutajanimi", "kass");
-  type(/^PIN/, "123456");
-  type("Korda PIN-i", "654321");
+  type(/^PIN/, "583920");
+  type("Korda PIN-i", "583921");
   fireEvent.click(screen.getByRole("button", { name: "Loo konto" }));
   expect(await screen.findByRole("alert")).toHaveTextContent(
     "PIN-koodid ei ühti.",
@@ -118,8 +118,8 @@ it("register shows the backend error", async () => {
   renderPage(<RegisterForm />);
   await screen.findByLabelText("Kasutajanimi");
   type("Kasutajanimi", "kass");
-  type(/^PIN/, "123456");
-  type("Korda PIN-i", "123456");
+  type(/^PIN/, "583920");
+  type("Korda PIN-i", "583920");
   fireEvent.click(screen.getByRole("button", { name: "Loo konto" }));
   expect(await screen.findByRole("alert")).toHaveTextContent(
     "See kasutajanimi on juba võetud.",
@@ -132,12 +132,12 @@ it("after registering the user goes to the write-down screen", async () => {
   renderPage(<RegisterForm />);
   await screen.findByLabelText("Kasutajanimi");
   type("Kasutajanimi", " kass ");
-  type(/^PIN/, "123456");
-  type("Korda PIN-i", "123456");
+  type(/^PIN/, "583920");
+  type("Korda PIN-i", "583920");
   fireEvent.click(screen.getByRole("button", { name: "Loo konto" }));
   await waitFor(() => expect(push).toHaveBeenCalledWith("/eksam/ule-kirjuta"));
-  expect(register).toHaveBeenCalledWith("kass", "123456", "123456");
-  expect(readPendingAccount()).toEqual({ username: "kass", pin: "123456" });
+  expect(register).toHaveBeenCalledWith("kass", "583920", "583920");
+  expect(readPendingAccount()).toEqual({ username: "kass", pin: "583920" });
 });
 
 it("write-down screen shows username and PIN, then continues and forgets them", async () => {
