@@ -1,0 +1,885 @@
+/* Messages replica styles, copied from the prototype.
+   GLOBAL class names on purpose: the lessons (src/content/lessons/messages.ts)
+   find elements by them. Everything is scoped under .phone .msgph (the box
+   MessagesPhone draws around every screen), so other houses are never affected. */
+
+.phone .msgph {
+  position: absolute;
+  inset: 0;
+}
+/* plain buttons inside the replica. :where() gives this rule the lowest
+   priority, so the shared keyboard keys (.phone .key) keep their own look */
+:where(.phone .msgph) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  text-align: inherit;
+}
+
+/* ---------- app frame ---------- */
+.phone .msgph .msgapp {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  min-height: 0;
+  position: relative;
+}
+.phone.android .msgph .msgapp {
+  background: #f8f9fe;
+}
+.phone .msgph .msgapp.white {
+  background: #fff;
+}
+.phone .msgph .mhead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  min-height: 56px;
+  flex: none;
+}
+.phone .msgph .mhead .ttl {
+  font-size: 22px;
+  font-weight: 600;
+  flex: 1;
+}
+.phone .msgph .mhead.selhead {
+  background: #d3e3fd;
+}
+.phone .msgph .mhead.iostop {
+  min-height: 44px;
+  padding-bottom: 0;
+}
+.phone .msgph .mhead.big {
+  padding-top: 0;
+}
+.phone .msgph .mhead.big .ttl {
+  font-size: 32px;
+  font-weight: 800;
+}
+.phone .msgph .mhead .newttl {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  margin-left: 44px;
+}
+.phone .msgph .iosedit-link,
+.phone .msgph .ioslink {
+  color: #0a84ff;
+  font-size: 17px;
+}
+.phone .msgph .iosedit-link {
+  flex: 1;
+}
+.phone .msgph .mhead .compose {
+  color: #0a84ff;
+}
+.phone .msgph .mhead button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.phone .msgph .mhead svg {
+  width: 24px;
+  height: 24px;
+}
+.phone .msgph .msearch {
+  margin: 4px 14px 8px;
+  height: 38px;
+  border-radius: 12px;
+  background: #eeeef0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  color: #555;
+  font-size: 15px;
+}
+.phone .msgph .msearch svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- conversation list ---------- */
+.phone .msgph .clist {
+  flex: 1;
+  overflow: auto;
+}
+.phone .msgph .conv {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  width: 100%;
+  text-align: left;
+  position: relative;
+}
+.phone.ios .msgph .conv {
+  padding-left: 20px;
+  border-bottom: 1px solid #eee;
+}
+.phone .msgph .conv.sel {
+  background: #d3e3fd;
+}
+.phone .msgph .av {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 19px;
+}
+.phone .msgph .av svg {
+  width: 60%;
+  height: 60%;
+}
+.phone .msgph .av.me {
+  width: 34px;
+  height: 34px;
+  background: #8e7cf0;
+  font-size: 14px;
+}
+.phone .msgph .conv .cm {
+  flex: 1;
+  min-width: 0;
+}
+.phone .msgph .conv .cn {
+  font-size: 17px;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.phone .msgph .conv .tm {
+  font-size: 13px;
+  color: #666;
+  font-weight: 500;
+  flex: none;
+}
+.phone .msgph .conv .cp {
+  font-size: 15px;
+  color: #555;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.phone .msgph .conv.unread .cn,
+.phone .msgph .conv.unread .cp {
+  font-weight: 800;
+  color: #111;
+}
+.phone .msgph .conv.unread .tm {
+  color: #1a73e8;
+  font-weight: 800;
+}
+.phone .msgph .udot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #1a73e8;
+  flex: none;
+}
+.phone.ios .msgph .udot {
+  background: #0a84ff;
+  position: absolute;
+  left: 4px;
+}
+.phone .msgph .fab {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  height: 56px;
+  padding: 0 20px;
+  border-radius: 18px;
+  background: #c2e7ff;
+  color: #001d35;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+.phone .msgph .fab svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- new conversation ---------- */
+.phone .msgph .newto {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: 16px;
+}
+.phone .msgph .newto b {
+  color: #555;
+  font-weight: 600;
+}
+.phone .msgph .newto .tf {
+  flex: 1;
+  color: #888;
+}
+.phone .msgph .clabel {
+  font-size: 14px;
+  color: #555;
+  font-weight: 700;
+  padding: 10px 16px 4px;
+}
+.phone .msgph .contact {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 16px;
+  width: 100%;
+  text-align: left;
+  font-size: 17px;
+}
+.phone .msgph .contact .av {
+  width: 42px;
+  height: 42px;
+  font-size: 17px;
+}
+
+/* ---------- chat ---------- */
+.phone .msgph .chathead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  min-height: 58px;
+  border-bottom: 1px solid #eee;
+  flex: none;
+}
+.phone.ios .msgph .chathead {
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 8px 6px;
+  background: #f7f7f9;
+  position: relative;
+}
+.phone .msgph .chathead .nm {
+  font-size: 18px;
+  font-weight: 600;
+  flex: 1;
+}
+.phone.ios .msgph .chathead .nm {
+  font-size: 12px;
+  font-weight: 500;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 10px;
+  border-radius: 12px;
+}
+.phone.ios .msgph .chathead .av {
+  width: 44px;
+  height: 44px;
+}
+.phone .msgph .chathead .ib {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.phone.ios .msgph .chathead .backi {
+  position: absolute;
+  left: 6px;
+  top: 14px;
+  color: #0a84ff;
+}
+.phone .msgph .chathead svg {
+  width: 22px;
+  height: 22px;
+}
+.phone .msgph .thread {
+  flex: 1;
+  overflow: auto;
+  padding: 12px 12px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+.phone .msgph .tsep {
+  align-self: center;
+  font-size: 12px;
+  color: #777;
+  margin: 4px 0;
+}
+.phone .msgph .blockednote {
+  text-align: center;
+  margin-top: 8px;
+}
+.phone .msgph .blockednote svg {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+}
+.phone .msgph .bub {
+  max-width: 78%;
+  padding: 9px 14px;
+  border-radius: 20px;
+  font-size: 16px;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+.phone .msgph .bub.in {
+  align-self: flex-start;
+  background: #e9edf6;
+  color: #111;
+  border-bottom-left-radius: 6px;
+}
+.phone .msgph .bub.out {
+  align-self: flex-end;
+  background: #d3e3fd;
+  color: #041e49;
+  border-bottom-right-radius: 6px;
+}
+.phone.ios .msgph .bub.in {
+  background: #e9e9eb;
+}
+.phone.ios .msgph .bub.out {
+  background: #34c759;
+  color: #fff;
+}
+.phone .msgph .link {
+  color: #0b57d0;
+  text-decoration: underline;
+}
+.phone.ios .msgph .bub.out .link {
+  color: #fff;
+}
+.phone .msgph .bub.voice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 180px;
+}
+.phone .msgph .bub.voice svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.phone .msgph .vdur {
+  font-size: 13px;
+}
+.phone .msgph .wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  height: 22px;
+}
+.phone .msgph .wave i {
+  display: block;
+  width: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.7;
+}
+.phone .msgph .bub.hasr {
+  position: relative;
+  margin-bottom: 12px;
+}
+.phone .msgph .react {
+  position: absolute;
+  right: -6px;
+  bottom: -14px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 0 4px;
+  font-size: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+.phone .msgph .typing {
+  align-self: flex-start;
+  background: #e9edf6;
+  border-radius: 20px;
+  padding: 12px 16px;
+  display: flex;
+  gap: 5px;
+}
+.phone .msgph .typing i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #888;
+  animation: tdot 1s infinite;
+}
+.phone .msgph .typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.phone .msgph .typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes tdot {
+  50% {
+    transform: translateY(-4px);
+    opacity: 0.5;
+  }
+}
+
+/* ---------- text field ---------- */
+.phone .msgph .composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 8px 10px;
+  flex: none;
+}
+.phone .msgph .composer .plus {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: #dfe5f5;
+}
+.phone.ios .msgph .composer .plus {
+  background: #e9e9eb;
+}
+.phone .msgph .composer .plus svg {
+  width: 22px;
+  height: 22px;
+}
+.phone .msgph .cinput {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 22px;
+  background: #e6eaf5;
+  display: flex;
+  align-items: center;
+  padding: 8px 8px 8px 16px;
+  font-size: 16px;
+  gap: 6px;
+}
+.phone.ios .msgph .cinput {
+  background: #fff;
+  border: 1px solid #ccc;
+}
+.phone .msgph .cinput .tx {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.phone .msgph .placeholder {
+  color: #777;
+}
+.phone .msgph .caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: #1a73e8;
+  vertical-align: middle;
+  animation: mblink 1s step-end infinite;
+  margin-left: 1px;
+}
+@keyframes mblink {
+  50% {
+    opacity: 0;
+  }
+}
+.phone .msgph .cinput .emo {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.phone .msgph .cinput .emo svg {
+  width: 22px;
+  height: 22px;
+}
+.phone .msgph .sendb {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: #0b57d0;
+  color: #fff;
+}
+.phone .msgph .sendb.mic {
+  background: #dfe5f5;
+  color: #1f1f1f;
+}
+.phone.ios .msgph .sendb {
+  width: 34px;
+  height: 34px;
+  background: #0a84ff;
+  margin-bottom: 5px;
+}
+.phone.ios .msgph .sendb.mic {
+  background: none;
+  color: #888;
+}
+.phone .msgph .sendb svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- voice message ---------- */
+.phone .msgph .recbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  flex: none;
+}
+.phone .msgph .recbar .rec {
+  flex: 1;
+  height: 48px;
+  border-radius: 24px;
+  background: #fde7e9;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  color: #b3261e;
+  font-weight: 700;
+  font-size: 16px;
+}
+.phone .msgph .recbar .rec.done {
+  background: #e6eaf5;
+  color: #1f1f1f;
+}
+.phone .msgph .recbar .rec svg {
+  width: 20px;
+  height: 20px;
+}
+.phone .msgph .dotr {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e53935;
+  animation: mblink 1s infinite;
+}
+.phone .msgph .recbar > button {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.phone .msgph .recbar .stop {
+  background: #b3261e;
+  color: #fff;
+}
+.phone .msgph .recbar .del {
+  background: #e6eaf5;
+}
+.phone .msgph .recbar .sendb {
+  width: 46px;
+  height: 46px;
+  margin: 0;
+}
+.phone .msgph .recbar svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- „+” attachments ---------- */
+.phone .msgph .attach {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 12px;
+  background: #eef1f9;
+  flex: none;
+}
+.phone.ios .msgph .attach {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: rgba(245, 245, 247, 0.97);
+  margin: 0 10px 6px;
+  border-radius: 20px;
+  padding: 6px;
+}
+.phone .msgph .att {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 10px 4px;
+  border-radius: 14px;
+}
+.phone.ios .msgph .att {
+  flex-direction: row;
+  gap: 14px;
+  font-size: 17px;
+  padding: 10px 12px;
+  font-weight: 500;
+}
+.phone .msgph .att .ic {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.phone.ios .msgph .att .ic {
+  width: 36px;
+  height: 36px;
+}
+.phone .msgph .att .ic svg {
+  width: 55%;
+  height: 55%;
+}
+
+/* ---------- menus, toast, dialogs ---------- */
+.phone .msgph .dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.22);
+  z-index: 25;
+}
+.phone .msgph .clear {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+}
+.phone .msgph .reactbar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 30%;
+  z-index: 30;
+  background: #fff;
+  border-radius: 30px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: space-around;
+  padding: 6px;
+}
+.phone .msgph .reactbar button {
+  font-size: 26px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  text-align: center;
+}
+.phone .msgph .ctx {
+  position: absolute;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  min-width: 220px;
+  overflow: hidden;
+  z-index: 30;
+}
+.phone .msgph .ctx.msgctx {
+  left: 16px;
+  top: 44%;
+}
+.phone .msgph .ctx.convctx {
+  left: 50%;
+  top: 45%;
+  transform: translateX(-50%);
+}
+.phone .msgph .ctx button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 18px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #1d1d1f;
+  border-bottom: 1px solid #eee;
+}
+.phone .msgph .ctx button:last-child {
+  border-bottom: none;
+}
+.phone .msgph .ctx button.red {
+  color: #d93025;
+}
+.phone .msgph .ctx svg {
+  width: 20px;
+  height: 20px;
+}
+.phone .msgph .menu {
+  position: absolute;
+  right: 8px;
+  top: 48px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  min-width: 230px;
+  z-index: 30;
+  padding: 6px 0;
+}
+.phone .msgph .menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 13px 18px;
+  font-size: 16px;
+  color: #1d1d1f;
+}
+.phone .msgph .sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.2);
+  padding: 8px 0 16px;
+  z-index: 35;
+}
+.phone .msgph .sheettop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0 12px;
+}
+.phone .msgph .sheetname {
+  font-size: 19px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+.phone .msgph .sheet button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 22px;
+  font-size: 17px;
+  text-align: left;
+  color: #1d1d1f;
+}
+.phone .msgph .sheet button.red {
+  color: #d93025;
+}
+.phone .msgph .sheet svg {
+  width: 22px;
+  height: 22px;
+}
+.phone .msgph .toast {
+  position: absolute;
+  left: 50%;
+  bottom: 90px;
+  transform: translateX(-50%);
+  background: #323232;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 15px;
+  white-space: nowrap;
+  z-index: 40;
+}
+.phone .msgph .dialog {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 40;
+}
+.phone .msgph .dbox {
+  background: #fff;
+  border-radius: 26px;
+  padding: 20px;
+  width: 100%;
+  color: #1d1d1f;
+}
+.phone.ios .msgph .dbox {
+  border-radius: 16px;
+  padding: 16px 0 0;
+  text-align: center;
+}
+.phone .msgph .dt {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.phone.ios .msgph .dt {
+  font-size: 17px;
+  padding: 0 14px;
+}
+.phone .msgph .dd {
+  font-size: 15px;
+  color: #444;
+  margin-bottom: 14px;
+}
+.phone.ios .msgph .dd {
+  padding: 0 14px;
+}
+.phone .msgph .chk {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+.phone .msgph .chk i {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: #0b57d0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+  font-style: normal;
+}
+.phone .msgph .da {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.phone.ios .msgph .da {
+  border-top: 1px solid #ddd;
+  gap: 0;
+}
+.phone .msgph .da button {
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0b57d0;
+}
+.phone.ios .msgph .da button {
+  flex: 1;
+  padding: 12px;
+  color: #0a84ff;
+  border-radius: 0;
+  text-align: center;
+}
+.phone.ios .msgph .da button + button {
+  border-left: 1px solid #ddd;
+}
+.phone .msgph .da .red {
+  color: #d93025;
+}
